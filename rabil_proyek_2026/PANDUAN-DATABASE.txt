@@ -1,0 +1,49 @@
+PANDUAN MENGAKTIFKAN DATABASE KADO UNTUK YUNI
+
+PENTING
+File website sudah ditambahkan integrasi Supabase, tetapi penyimpanan online baru aktif setelah kamu membuat project Supabase dan mengisi URL serta anon/public key. Aku tidak bisa membuat database di akunmu tanpa akses akun.
+
+A. BUAT DATABASE SUPABASE
+1. Buka https://supabase.com/ lalu daftar/login.
+2. Klik New project, beri nama misalnya kado-untuk-yuni, buat password database, lalu pilih region terdekat yang tersedia.
+3. Setelah project siap, buka SQL Editor.
+4. Klik New query.
+5. Buka file database.sql dari folder project ini, salin seluruh isinya, tempel ke SQL Editor, lalu klik Run.
+
+B. AMBIL KUNCI PROJECT
+1. Di dashboard Supabase buka Project Settings > API (atau Data API/API Keys, sesuai tampilan dashboard).
+2. Salin Project URL.
+3. Salin anon/public key (bukan service_role/secret key).
+4. Buka supabase-config.js.
+5. Ganti ISI_PROJECT_URL_DI_SINI dengan Project URL.
+6. Ganti ISI_ANON_PUBLIC_KEY_DI_SINI dengan anon/public key.
+7. Simpan file.
+
+C. BUAT AKUN ADMIN
+1. Di Supabase buka Authentication > Users.
+2. Tambahkan/create user admin dengan email dan password milikmu.
+3. Di Authentication > Settings, nonaktifkan/disable public sign-ups agar orang lain tidak bisa mendaftar sendiri.
+4. Jangan bagikan password admin kepada Yuni atau pengunjung website.
+
+D. UPLOAD KE GITHUB PAGES
+1. Upload seluruh isi folder project, termasuk file baru: supabase-config.js, admin.html, database.sql, dan PANDUAN-DATABASE.txt.
+2. Pastikan folder images dan musik ikut ter-upload.
+3. Setelah GitHub Pages selesai memperbarui website, uji kirim jawaban.
+
+E. LIHAT JAWABAN
+Buka alamat website kamu ditambah /admin.html, contoh:
+https://rabyyl223-bot.github.io/kado-untuk-yuni/admin.html
+Login memakai email dan password admin yang dibuat di Supabase.
+
+CARA KERJA
+- Jawaban pertanyaan pertama dikirim sebagai satu baris data.
+- Jawaban pertanyaan kedua dikirim sebagai satu baris data.
+- Harapan/pesan dikirim sebagai satu baris data.
+- Ketiganya dikelompokkan menggunakan ID kiriman anonim yang disimpan di browser pengunjung.
+- Pengunjung hanya diizinkan mengirim data. Pengunjung tidak diberi izin membaca, mengubah, atau menghapus data.
+- Halaman admin memerlukan login untuk membaca data.
+
+CATATAN KEAMANAN
+Anon/public key memang digunakan di browser dan bukan rahasia. Keamanan data bergantung pada Row Level Security (RLS) yang dibuat dalam database.sql. Jangan pernah menaruh service_role/secret key di file website.
+
+Jika Yuni membuka website dari browser/perangkat berbeda, browser itu mendapat ID kiriman baru. Data setiap kiriman tetap tersimpan dan akan tampil sebagai kiriman terpisah di halaman admin.
